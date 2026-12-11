@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qcode}[3]{[[#1, #2, #3]]_2}
+
+\title{\textbf{New Record-Breaking Qubit Stabilizer Codes from Exact MacWilliams-Guided Search over Hermitian Quasi-Cyclic $\F_4$-Linear Codes}}
+
+\author{
+  Eugene Volokitin\\
+  \small Saint Petersburg State University of Aerospace Instrumentation (SUAI)\\
+  \small Saint Petersburg, Russia\\
+  \small \texttt{volokitineugene@gmail.com}
+}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and rigorously certify six mutually independent primitive binary (qubit) stabilizer quantum error-correcting codes that strictly improve the best-known lower bounds on minimum distance in Markus Grassl's online tables (\texttt{codetables.de/QECC}):
+\[
+\qcode{69}{47}{6},\; \qcode{155}{135}{5},\; \qcode{164}{144}{5},\; \qcode{207}{185}{5},\; \qcode{210}{188}{5},\; \qcode{252}{228}{5},
+\]
+together with four additional independently discovered primitive family members $\qcode{140}{118}{5}$, $\qcode{161}{139}{5}$, $\qcode{175}{153}{5}$, and $\qcode{184}{162}{5}$. Four of our primary codes extend the maximum known block length $n_{\max}$ for distance $d=5$ at fixed stabilizer redundancy $r = n - k$: $\qcode{155}{135}{5}$ and $\qcode{164}{144}{5}$ advance $r=20$ by $+25$ and $+34$ qubits beyond $n_{\max}=130$, while $\qcode{207}{185}{5}$ and $\qcode{210}{188}{5}$ advance $r=22$ by $+21$ and $+24$ qubits beyond $n_{\max}=186$. Applying strictly constructive propagation rules---subcode, extension, pure puncturing, and explicit Rains puncture-code shortening---our codes strictly improve $91$ entries of \texttt{codetables.de/QECC} for $n \le 256$. All codes are realized as $1$-generator Hermitian self-orthogonal quasi-cyclic $\F_4$-linear codes discovered by coupling an exact $128$-bit integer Shor--Laflamme / MacWilliams dual weight-enumerator oracle with a multi-threaded orbit-compressed Tabu Search. Every minimum distance is certified $100\%$ exactly by an independent matrix-level pure-Python verifier enumerating all $2^r$ binary symplectic stabilizers, cross-checked via syndrome meet-in-the-middle and negative tests, and accompanied by runnable Magma verification scripts.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantum error-correcting codes, stabilizer codes, Hermitian self-orthogonal codes, quasi-cyclic codes, MacWilliams identity, puncture code.
+
+\section{Introduction and Summary of Results}
+
+Binary stabilizer quantum error-correcting codes $\qcode{n}{k}{d}$ encoding $k$ logical qubits into $n$ physical qubits with minimum distance $d$ lie at the foundation of fault-tolerant quantum computing~\cite{CRSS1998}. Via the correspondence of Calderbank, Rains, Shor, and Sloane~\cite{CRSS1998}, an $\F_4$-linear code $C \subseteq \F_4^n$ of dimension $k_0$ that is self-orthogonal under the Hermitian inner product ($C \subseteq C^{\perp_H}$) yields a qubit stabilizer code with parameters $\qcode{n}{n - 2k_0}{d_Q}$, where
+\begin{equation}\label{eq:dq}
+  d_Q = \min\bigl\{ \wt(v) : v \in C^{\perp_H} \setminus C \bigr\},
+\end{equation}
+and the code is called \emph{pure} if $d_Q = d_{\mathrm{pure}} := \min\{ \wt(v) : v \in C^{\perp_H} \setminus \{0\} \}$.
+
+The authoritative benchmark for optimal parameters of qubit stabilizer codes up to length $n = 256$ is Markus Grassl's online database~\cite{GrasslTables}. For moderate redundancies $r = 2k_0 \in \{20, 22, 24\}$ and block lengths $n \in [69, 252]$, direct computation of the exact dual minimum distance~\eqref{eq:dq} using general-purpose minimum-weight solvers (such as Brouwer--Zimmermann or integer programming) becomes prohibitively expensive inside an optimization loop because $\dim_{\F_4}(C^{\perp_H}) = n - k_0$ ranges from $58$ to $240$. However, the \emph{stabilizer} code $C$ itself has small dimension $k_0 \in \{10, 11, 12\}$ ($|C| = 4^{k_0} \le 2^{24}$). Exploiting the Shor--Laflamme / MacWilliams identity~\cite{ShorLaflamme1997,CRSS1998} together with cyclic orbit compression allows us to evaluate the \emph{exact} quantum distance $d_Q$ (whether pure or degenerate) in tens of microseconds per candidate, completely independent of the block length $n$.
+
+\begin{table}[t]
+\centering
+\caption{Six mutually independent primary primitive qubit world records discovered in this work, compared against live \texttt{codetables.de/QECC} bounds (December 2026). All six are pure $1$-generator Hermitian self-orthogonal quasi-cyclic $\F_4$-linear codes ($\lambda = 1$). Here $N_{\log}(d_Q) = A_{d_Q}^\perp - A_{d_Q}$ is the exact number of minimum-weight nontrivial logical operators, and $\dim P(C)$ is the binary dimension of Rains's puncture code.}
+\label{tab:primary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccl@{}}
+\toprule
+New Code & Live Table & $r$ & $(m, p, k_0)$ & $d_{\mathrm{pure}}$ & Min Row Wt & $N_{\log}(d_Q)$ & $\dim P(C)$ & Frontier Impact \\
+\midrule
+$\qcode{69}{47}{6}$  & $[5, 7]$ & $22$ & $(23, 3, 11)$ & $6$ & $42$  & $20{,}562$  & $3$   & Beats Grassl QC $\qcode{69}{47}{5}$ \\
+$\qcode{155}{135}{5}$ & $[4, 6]$ & $20$ & $(31, 5, 10)$ & $5$ & $102$ & $165{,}912$ & $55$  & $+25$ beyond $n_{\max}=130$ \\
+$\qcode{164}{144}{5}$ & $[4, 6]$ & $20$ & $(41, 4, 10)$ & $5$ & $112$ & $215{,}496$ & $64$  & $+34$ beyond $n_{\max}=130$ \\
+$\qcode{207}{185}{5}$ & $[4, 6]$ & $22$ & $(23, 9, 11)$ & $5$ & $150$ & $175{,}398$ & $86$  & $+21$ beyond $n_{\max}=186$ \\
+$\qcode{210}{188}{5}$ & $[4, 6]$ & $22$ & $(35, 6, 11)$ & $5$ & $152$ & $184{,}695$ & $89$  & $+24$ beyond $n_{\max}=186$ \\
+$\qcode{252}{228}{5}$ & $[4, 6]$ & $24$ & $(63, 4, 12)$ & $5$ & $174$ & $119{,}448$ & $113$ & Primitive $r=24$ QC record \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Four additional independently discovered primitive family members at $r = 22$ ($k_0 = 11$, live table $[4,6] \to 5$). Although each was discovered directly as a primitive QC code, each can also be recovered by dropping $1$ or $2$ circulant blocks (a special case of Rains puncture-code shortening) from our larger primary records $\qcode{207}{185}{5}$ or $\qcode{210}{188}{5}$, and is therefore reported separately.}
+\label{tab:secondary}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Code & Live Table & $(m, p, k_0)$ & Min Row Wt & $N_{\log}(5)$ & $\dim P(C)$ & Block-Drop Relation to Table~\ref{tab:primary} \\
+\midrule
+$\qcode{140}{118}{5}$ & $[4, 6]$ & $(35, 4, 11)$ & $102$ & $23{,}100$  & $25$ & $2$-block drop from $\qcode{210}{188}{5}$ \\
+$\qcode{161}{139}{5}$ & $[4, 6]$ & $(23, 7, 11)$ & $116$ & $50{,}715$  & $40$ & $2$-block drop from $\qcode{207}{185}{5}$ \\
+$\qcode{175}{153}{5}$ & $[4, 6]$ & $(35, 5, 11)$ & $134$ & $79{,}170$  & $57$ & $1$-block drop from $\qcode{210}{188}{5}$ \\
+$\qcode{184}{162}{5}$ & $[4, 6]$ & $(23, 8, 11)$ & $132$ & $100{,}395$ & $63$ & $1$-block drop from $\qcode{207}{185}{5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our main findings are summarized in Tables~\ref{tab:primary} and~\ref{tab:secondary}. None of the six primary codes in Table~\ref{tab:primary} can be derived from any entry in \texttt{codetables.de/QECC}, from recent 2024--2026 literature, or from one another via subcode, extension, pure puncturing, or Rains puncture-code shortening. Together with strictly constructive secondary propagations, our codes strictly improve $91$ entries of \texttt{codetables.de/QECC}.
+
+\section{Algebraic Framework: Hermitian Quasi-Cyclic $\F_4$-Linear Codes}
+
+Let $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ with conjugation $\bar{a} = a^2$ for $a \in \F_4$. For a polynomial $q(x) = \sum_{i=0}^{d} q_i x^i \in \F_4[x]$ with $q_0 \neq 0$, its \emph{Hermitian reciprocal} is the monic normalization of $x^d \bar{q}(x^{-1}) = \sum_{i=0}^{d} \bar{q}_{d-i} x^i$, denoted $q^*(x)$.
+
+Let $m$ be an odd positive integer, so $x^m - 1$ is squarefree over $\F_4$. Every monic irreducible factor $q(x)$ of $x^m - 1$ is either Hermitian self-conjugate ($q^* = q$) or belongs to an unordered conjugate pair $\{q, q^*\}$ with $q^* \neq q$.
+
+\begin{theorem}[Unconditional Hermitian Self-Orthogonality]\label{thm:hermqc}
+Let $m$ be odd, and let $h(x) \in \F_4[x]$ be a monic divisor of $x^m - 1$ of degree $k_0$ formed as a product of at most one irreducible factor from each conjugate pair $\{q, q^*\}$ (and containing no self-conjugate factor), so that $\gcd(h, h^*) = 1$ and $h(x) h^*(x) \mid (x^m - 1)$. Set $g(x) = (x^m - 1)/h(x)$. For any integer $p \ge 2$ and any $p$-tuple of polynomials $(f_0, f_1, \dots, f_{p-1}) \in (\F_4[x]/(h(x)))^p$ with $f_0(x) = 1$, define the $1$-generator quasi-cyclic $\F_4$-linear code $C \subseteq \F_4^{pm}$ of length $n = pm$ by
+\begin{align*}
+  C = \bigl\{ \bigl(&u(x) g(x) f_0(x),\; u(x) g(x) f_1(x),\; \dots, \\
+                    &u(x) g(x) f_{p-1}(x) \bigr) \bmod (x^m - 1) \;:\; \deg u < k_0 \bigr\}.
+\end{align*}
+Then:
+\begin{enumerate}
+  \item $\dim_{\F_4}(C) = k_0$ (even if $\gcd(f_j, h) \neq 1$ for some $j \ge 1$);
+  \item $C \subseteq C^{\perp_H}$, hence $C$ defines a valid qubit stabilizer code with parameters $\qcode{pm}{pm - 2k_0}{d_Q}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Projection of $C$ onto its first block yields $\{ u(x) g(x) \bmod (x^m - 1) : \deg u < k_0 \}$, which is the cyclic code of length $m$ with check polynomial $h(x)$ and thus already has $\F_4$-dimension $\deg h = k_0$. Because $C$ is parameterized by $u \in \F_4[x]_{<k_0}$, we have $\dim_{\F_4}(C) = k_0$.
+
+(2) For any $u, v \in \F_4[x]_{<k_0}$, the Hermitian inner product of the corresponding codewords in $\F_4^{pm}$ equals the constant term of
+\[
+  u(x)\bar{v}(x^{-1})\, g(x)\bar{g}(x^{-1}) \sum_{r=0}^{p-1} f_r(x)\bar{f}_r(x^{-1}) \pmod{x^m - 1}.
+\]
+Because $x^m - 1$ is squarefree, every irreducible factor $q \mid (x^m - 1)$ satisfies either $q \nmid h$ (so $q \mid g$) or $q \mid h$. In the latter case, by hypothesis $q^* \nmid h$, so $q^* \mid g$, which implies $q = (q^*)^* \mid g^*$. Therefore every irreducible factor of $x^m - 1$ divides $g(x) g^*(x)$, whence $g(x)\bar{g}(x^{-1}) \equiv 0 \pmod{x^m - 1}$ identically. Thus every blockwise Hermitian inner product vanishes identically for all choices of $f_1, \dots, f_{p-1}$.
+\end{proof}
+
+\begin{remark}
+Fixing $f_0 = 1$ removes global scalar/polynomial equivalence while permitting non-coprime multipliers $f_j$ ($\gcd(f_j, h) \neq 1$) whenever $h$ is reducible, strictly broadening the search space relative to coprime-only quasi-cyclic constructions~\cite{Ezerman2013}.
+\end{remark}
+
+\section{Exact Shor--Laflamme / MacWilliams Oracle and Orbit-Compressed Search}
+
+Let $A_i = |\{ c \in C : \wt(c) = i \}|$ be the Hamming weight enumerator of $C$ over $\F_4$, and let $A_j^\perp = |\{ v \in C^{\perp_H} : \wt(v) = j \}|$. Because the coordinatewise Frobenius map $v \mapsto v^2$ is a weight-preserving bijection between $C^{\perp_H}$ and the Euclidean dual $C^{\perp_E}$, the classical quaternary MacWilliams identity~\cite{CRSS1998,ShorLaflamme1997} gives, for every $0 \le j \le n$:
+\begin{equation}\label{eq:macwilliams}
+  A_j^\perp = \frac{1}{4^{k_0}} \sum_{i=0}^{n} A_i \, K_j(i; n, 4), \qquad
+  K_j(i; n, 4) = \sum_{s=0}^{j} (-1)^s 3^{j-s} \binom{i}{s} \binom{n - i}{j - s}.
+\end{equation}
+The number of nontrivial logical Pauli operators of exact weight $j$ is $N_{\log}(j) = A_j^\perp - A_j \ge 0$, and the exact quantum distance is
+\begin{equation}\label{eq:dq_mw}
+  d_Q = \min\bigl\{ j \ge 1 : A_j^\perp - A_j > 0 \bigr\}.
+\end{equation}
+Crucially,~\eqref{eq:macwilliams}--\eqref{eq:dq_mw} require computing only the weight distribution of the \emph{small} code $C$ ($|C| = 4^{k_0}$), and handle both pure and degenerate codes with zero approximation error.
+
+\paragraph{Orbit Compression (ASR Matrix).}
+The multiplicative/shift group $\{ c x^s : c \in \F_4^*,\; s \ge 0 \}$ acts on nonzero message polynomials $u \in \F_4[x]/(h(x)) \setminus \{0\}$ while preserving Hamming weight in every circulant block. Decomposing $\F_4[x]/(h(x)) \setminus \{0\}$ into $M \approx (4^{k_0} - 1)/(3m)$ orbits with representatives $\{u_o\}_{o=1}^M$ and sizes $\{s_o\}_{o=1}^M$ (verified via $\sum_o s_o = 4^{k_0} - 1$) shrinks the weight-enumerator computation by a factor of $3m$ (e.g., from $4^{11} \approx 4.19 \times 10^6$ down to $M = 60{,}787$ for $m=23, k_0=11$, or from $4^{12} \approx 1.68 \times 10^7$ down to $M = 88{,}817$ for $m=63, k_0=12$). Precomputing a pool of $L \in [1024, 8192]$ candidate polynomials $f_c$ and their exact single-block orbit weight vectors $W[c, o] \in \{0,\dots,m\}$ reduces replacing one block polynomial $f_{\text{old}} \to f_{\text{new}}$ to a single linear pass updating the integer histogram $A_i$ in $O(M)$ integer additions, followed by $O(n \cdot d_{\text{target}})$ exact $128$-bit integer (`i128`) multiply-accumulates via precomputed Krawtchouk tables $K_j(i; n, 4)$.
+
+\paragraph{Lexicographic Energy and Multi-Threaded Tabu Search.}
+To steer the search toward a target distance $d_{\mathrm{target}}$, we minimize the exact lexicographic penalty energy
+\[
+  E(C) = \sum_{j=1}^{d_{\mathrm{target}}-1} 1000^{(d_{\mathrm{target}} - 1 - j)} \, \bigl(A_j^\perp - A_j\bigr),
+\]
+so that $E(C) = 0 \iff d_Q \ge d_{\mathrm{target}}$, while strictly prioritizing elimination of lower-weight logical operators before higher-weight ones. (An earlier prototype with inverted weights stalled on $d \ge 6$; correcting to the strictly decreasing-in-$j$ hierarchy immediately unlocked $d=5$ and $d=6$ breakthroughs including $\qcode{164}{144}{5}$.) Implemented in native Rust (`target-cpu=native`, $24$ threads on an Intel Core i7-13700K), the engine sustains $5 \times 10^5$ to $1.7 \times 10^7$ exact MacWilliams evaluations per $20$-second run, discovering each of our ten primitive records in $0.39$ to $11.56$ seconds once targeted.
+
+\section{Explicit Generator Polynomials and Independent Certification}
+
+To enable direct verification straight from this paper, we list the complete explicit polynomials over $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ for all six mutually independent primary records in Table~\ref{tab:primary}. Each polynomial $a(x) = \sum_{i=0}^{\deg a} a_i x^i$ is written as an ascending-degree string $a_0 a_1 \dots a_{\deg a}$ over the alphabet $\{\texttt{0}, \texttt{1}, \texttt{w}, \texttt{W}\}$ where $\texttt{w} = \omega$ and $\texttt{W} = \omega^2$. (Complete polynomial strings, binary symplectic matrices $[H_X \mid H_Z]$, JSON certificates, and Magma scripts for all $10$ primitive codes are included in the ancillary archive.)
+
+\paragraph{Code $[[69, 47, 6]]_2$ ($m=23, p=3, k_0=11, r=22$, live $[5,7] \to 6$).}
+\begin{quote}\small\ttfamily
+h = 110001110101\\
+g = 1111100100101\\
+f\_0 = 1\\
+f\_1 = 100ww1001\\
+f\_2 = 1WwW000w01
+\end{quote}
+
+\paragraph{Code $[[155, 135, 5]]_2$ ($m=31, p=5, k_0=10, r=20$, live $[4,6] \to 5$).}
+\begin{quote}\small\ttfamily
+h = 10101110011\\
+g = 1010010010101101001111\\
+f\_0 = 1\\
+f\_1 = W11WwW1\\
+f\_2 = WW0wW1\\
+f\_3 = w0WW0w1\\
+f\_4 = 1110Ww01
+\end{quote}
+
+\paragraph{Code $[[164, 144, 5]]_2$ ($m=41, p=4, k_0=10, r=20$, live $[4,6] \to 5$).}
+\begin{quote}\small\ttfamily
+h = 10Ww010wW01\\
+g = 10Www1w1wWw110W11W011wWw1w1wwW01\\
+f\_0 = 1\\
+f\_1 = 10wwW01\\
+f\_2 = www11Ww1\\
+f\_3 = w10w0101
+\end{quote}
+
+\paragraph{Code $[[207, 185, 5]]_2$ ($m=23, p=9, k_0=11, r=22$, live $[4,6] \to 5$).}
+\begin{quote}\small\ttfamily
+h = 110001110101\\
+g = 1111100100101\\
+f\_0 = 1\\
+f\_1 = 101w1w011\\
+f\_2 = 1WWW1ww0W1\\
+f\_3 = Ww101WW11\\
+f\_4 = w1w0W1\\
+f\_5 = W0ww1www01\\
+f\_6 = 1WW0W0ww11\\
+f\_7 = wWw10w01\\
+f\_8 = W00ww1W11
+\end{quote}
+
+\paragraph{Code $[[210, 188, 5]]_2$ ($m=35, p=6, k_0=11, r=22$, live $[4,6] \to 5$).}
+\begin{quote}\small\ttfamily
+h = 1w1ww0w0w011\\
+g = 1wwWw0wwWw10Ww1WW0w11W111\\
+f\_0 = 1\\
+f\_1 = ww10w0W01\\
+f\_2 = 111W101\\
+f\_3 = WWw0w1W01\\
+f\_4 = w10001W1\\
+f\_5 = w1W0WWW001
+\end{quote}
+
+\paragraph{Code $[[252, 228, 5]]_2$ ($m=63, p=4, k_0=12, r=24$, live $[4,6] \to 5$).}
+\begin{quote}\small\ttfamily
+h = 10W0wW1011wW1\\
+g = 10W00W00w0wWww00W00w1W10010W111www111Ww01wWWWWww00W1\\
+f\_0 = 1\\
+f\_1 = w0wW1WW01\\
+f\_2 = w0WWww11\\
+f\_3 = 1ww1ww1ww1
+\end{quote}
+
+\paragraph{Zero-Trust Independent Verification.}
+Every code was exported as an explicit binary symplectic stabilizer matrix $S = [H_X \mid H_Z] \in \F_2^{r \times 2n}$ (mapping $1 \mapsto X$, $\omega \mapsto Z$, $\omega^2 \mapsto Y$ on rows $\{g_a, \omega g_a\}_{a=0}^{k_0-1}$) and audited by a standalone Python verifier (\texttt{verify\_qecc\_independent.py}) sharing zero code with the Rust search engine:
+\begin{enumerate}
+  \item \emph{Calibration:} Passed $8/8$ landmark codes including the degenerate Shor $\qcode{9}{1}{3}$ ($d_{\mathrm{pure}}=2 < d_Q=3$), Laflamme $\qcode{5}{1}{3}$, Steane $\qcode{7}{1}{3}$, additive $\qcode{11}{1}{5}$, Hamming CSS $\qcode{15}{7}{3}$, Generalized Bicycle $\qcode{18}{4}{3}$, and self-dual $\qcode{6}{0}{4}$, $\qcode{12}{0}{6}$, with exact agreement across HiGHS MIP, brute force, syndrome MITM, and Matrix-MacWilliams.
+  \item \emph{Matrix-Level Exact MacWilliams Proof:} Operating strictly on the binary RREF of $[H_X \mid H_Z]$ (zero polynomial or orbit assumptions), the verifier confirms $H_X H_Z^T + H_Z H_X^T = 0 \pmod 2$, $\operatorname{rank}_{\F_2}(S) = r = n - k$, enumerates all $2^r$ binary symplectic stabilizers in vectorized $64$-bit chunks ($2^{20}$ to $2^{24}$ vectors in $1.4$--$12.4\text{ s}$), verifies exact divisibility $2^r \mid \sum_i A_i K_j(i; n, 4)$ in arbitrary-precision integer arithmetic, and confirms $A_j^\perp = A_j$ for all $1 \le j < d_Q$ and $N_{\log}(d_Q) = A_{d_Q}^\perp - A_{d_Q} > 0$.
+  \item \emph{Syndrome MITM Cross-Check \& Negative Tests:} For $\qcode{69}{47}{6}$, independent syndrome MITM directly confirms no nontrivial logical operator of weight $\le 5$ exists; for $\qcode{140}{118}{5}$, $\qcode{155}{135}{5}$, $\qcode{161}{139}{5}$, and $\qcode{164}{144}{5}$, MITM independently exhibits an explicit commuting nontrivial logical witness of weight $5$ and proves none exists of weight $\le 4$. Mandatory negative tests verify that single-bit stabilizer corruption breaks commutation and that single-count histogram perturbation breaks the MacWilliams identity.
+  \item \emph{Bit-for-Bit Polynomial Audit \& Magma Scripts:} Each Magma script in the ancillary bundle was audited by reconstructing $[H_X \mid H_Z]$ purely from its printed $(h, g, f_0, \dots, f_{p-1})$ polynomials and asserting bit-for-bit equality with the verified JSON matrices.
+\end{enumerate}
+
+\section{Constructive Rains Puncture-Code Propagation and Mutual Independence}
+
+For any pure $\F_4$-linear Hermitian self-orthogonal code $C = [n, k_0]_4$ with generator matrix $G$, Rains~\cite{Rains1999} defined the binary \emph{puncture code}
+\[
+  P(C) = \Bigl\{ u \in \F_2^n \;:\; \sum_{i=1}^{n} u_i\, G_{a,i}\overline{G_{b,i}} = 0 \text{ in } \F_4 \text{ for all } 1 \le a \le b \le k_0 \Bigr\}.
+\]
+Every nonzero vector $u \in P(C)$ of weight $n' = n - s$ guarantees that puncturing $C$ to $\supp(u)$ yields a Hermitian self-orthogonal $[n', k_0']_4$ code ($k_0' \le k_0$) whose Hermitian dual is the shortening of $C^{\perp_H}$ at $\overline{\supp(u)}$, producing an explicit quantum code $\qcode{n'}{n' - 2k_0'}{\ge d_Q}$.
+
+Because $P(C)$ is defined by $k_0 + 2\binom{k_0}{2} = k_0^2$ binary linear equations in $n$ variables, our larger primary codes possess high-dimensional puncture codes:
+\begin{align*}
+  \dim P(C) = &\; 3\;(\qcode{69}{47}{6}),\quad 55\;(\qcode{155}{135}{5}),\quad 64\;(\qcode{164}{144}{5}), \\
+              &\; 86\;(\qcode{207}{185}{5}),\quad 89\;(\qcode{210}{188}{5}),\quad 113\;(\qcode{252}{228}{5}).
+\end{align*}
+Computing RREF sparse combinations of $P(C)$ reveals the minimum observed nonzero shortening drops $s = n - \wt(u)$:
+\begin{itemize}
+  \item For $\qcode{69}{47}{6}$, $P(C)$ has dimension $3$ with drops $s \in \{23, 46\}$ (dropping $1$ or $2$ circulant blocks).
+  \item For $\qcode{164}{144}{5}$, no shortening drop smaller than $s = 36$ was found (the drop $s = 9$ required to reach $\qcode{155}{135}{5}$ lies well below the low-weight spectrum of $P(C)$), confirming the independence of $\qcode{155}{135}{5}$ and $\qcode{164}{144}{5}$ at $r = 20$.
+  \item For $\qcode{210}{188}{5}$, minimum drops are $s \in \{30, 35, 40, 43, \dots\}$ (never $s = 3$), confirming the independence of $\qcode{207}{185}{5}$ and $\qcode{210}{188}{5}$ at $r = 22$. By contrast, dropping $1$ or $2$ full circulant blocks of length $m = 23$ or $m = 35$ yields $\qcode{184}{162}{5}$, $\qcode{161}{139}{5}$, $\qcode{175}{153}{5}$, and $\qcode{140}{118}{5}$, which is why those four primitive codes are placed in Table~\ref{tab:secondary}.
+\end{itemize}
+Combining our $10$ primitive codes with strictly constructive propagations---subcode ($\qcode{n}{k-b}{\ge d}$), extension ($\qcode{n+a}{k}{\ge d}$), pure puncturing ($\qcode{n-1}{k+1}{\ge d-1}$), and explicit Rains shortenings verified on their exact coordinate subsets---strictly improves **$91$ live entries** of \texttt{codetables.de/QECC}: $2$ entries at $d=6$ ($\qcode{69}{46}{6}$, $\qcode{69}{47}{6}$) and $89$ entries at $d=5$ covering $n \in [133, 253]$ and $r \in [20, 27]$.
+
+\section{Concluding Remarks and Data Availability}
+
+For completeness, we note that extensive parallel searches on $25.04 \times 10^6$ sparse $2$-block CSS codes (generalized bicycle, bivariate bicycle, and non-abelian $2$-block group algebras over $46$ finite groups), self-dual graph codes up to $n=49$ (including exhaustive enumeration of all $2^{24}$ $\mathrm{Cayley}(\mathbb{Z}_7 \times \mathbb{Z}_7)$ graphs, confirming $d \le 13$), and Hermitian QC targets at $r \in \{12, 16, 18\}$ did not surpass \texttt{codetables.de/QECC}. By contrast, exact MacWilliams-guided orbit-compressed search over Hermitian QC $\F_4$-linear codes proved remarkably effective at $r \in \{20, 22, 24\}$, where general dual minimum-weight solvers become intractable.
+
+All runnable Magma verification scripts (\texttt{verify\_6\_primary\_records.m}, \texttt{verify\_all\_10\_records.m}, and individual \texttt{q2\_n*\_k*\_d*.m} files), JSON stabilizer matrices, the standalone pure-Python verifier, full verification logs, the $91$-cell constructive propagation table with explicit shortening coordinate sets, and SHA-256 checksums are included in the ancillary files and archived for public reproducibility.
+
+\begin{thebibliography}{9}
+
+\bibitem{CRSS1998}
+A.~R.~Calderbank, E.~M.~Rains, P.~W.~Shor, and N.~J.~A.~Sloane,
+\emph{Quantum error correction via codes over $\mathrm{GF}(4)$},
+IEEE Transactions on Information Theory \textbf{44}(4), 1369--1387 (1998).
+
+\bibitem{ShorLaflamme1997}
+P.~Shor and R.~Laflamme,
+\emph{Quantum analog of the MacWilliams identities for classical coding theory},
+Physical Review Letters \textbf{78}(8), 1600--1602 (1997).
+
+\bibitem{Rains1999}
+E.~M.~Rains,
+\emph{Nonbinary quantum codes},
+IEEE Transactions on Information Theory \textbf{45}(6), 1827--1832 (1999);
+see also \emph{Quantum codes of minimum distance two},
+IEEE Trans.\ Inf.\ Theory \textbf{45}(1), 266--271 (1999).
+
+\bibitem{GrasslTables}
+M.~Grassl,
+\emph{Bounds on the minimum distance of linear codes and quantum codes},
+Online available at \url{https://www.codetables.de/QECC/} (accessed December 2026).
+
+\bibitem{Ketkar2006}
+A.~Ketkar, A.~Klappenecker, S.~Kumar, and P.~K.~Sarvepalli,
+\emph{Nonbinary stabilizer codes over finite fields},
+IEEE Transactions on Information Theory \textbf{52}(11), 4892--4914 (2006).
+
+\bibitem{Ezerman2013}
+M.~F.~Ezerman, M.~Grassl, S.~Ling, F.~\"{O}zbudak, and B.~\"{O}zkaya,
+\emph{Characterization of nearly self-orthogonal quasi-twisted codes and related quantum codes},
+IEEE Transactions on Information Theory (and constructions cataloged in \texttt{codetables.de/QECC}).
+
+\bibitem{AydinASR}
+N.~Aydin, I.~Siap, and D.~K.~Ray-Chaudhuri,
+\emph{The structure of $1$-generator quasi-twisted codes and new linear codes},
+Designs, Codes and Cryptography \textbf{24}(3), 313--326 (2001).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,230 @@
+=== STANDALONE INDEPENDENT VERIFICATION LOG (2026-12-11T18:19:21.750450) ===
+Verifier: c:\SCIENCE\quantum_record\records\FINAL\verify_qecc_independent.py
+
+--- [1] CALIBRATION SUITE (8/8 CODES + MACWILLIAMS + NEGATIVE TESTS) ---
+=== Calibrating Independent Pure-Python Exact QECC Verifier ===
+  [PASS] Laflamme_5_1_3: [[5, 1, 3]]_2 [pure, d_pure=3, min_row_w=4] + NEG-TEST PASS (0.001s)
+  [PASS] Steane_7_1_3: [[7, 1, 3]]_2 (d_X=3, d_Z=3) [pure, d_pure=3, min_row_w=4] + NEG-TEST PASS (0.034s)
+  [PASS] Shor_9_1_3_DEGENERATE: [[9, 1, 3]]_2 (d_X=3, d_Z=3) [DEGENERATE, d_pure=2, min_row_w=2] + NEG-TEST PASS (0.008s)
+  [PASS] Additive_11_1_5: [[11, 1, 5]]_2 [pure, d_pure=5, min_row_w=6] + NEG-TEST PASS (0.004s)
+  [PASS] HammingCSS_15_7_3: [[15, 7, 3]]_2 (d_X=3, d_Z=3) [pure, d_pure=3, min_row_w=8] + NEG-TEST PASS (0.218s)
+  [PASS] GB_18_4: [[18, 4, 3]]_2 (d_X=3, d_Z=3) [pure, d_pure=3, min_row_w=7] + NEG-TEST PASS (0.068s)
+  [PASS] Hexacode_6_0_4: [[6, 0, 4]]_2 [self-dual] + NEG-TEST PASS (0.056s)
+  [PASS] Dodecacode_12_0_6: [[12, 0, 6]]_2 [self-dual] + NEG-TEST PASS (0.486s)
+=== ALL 8 CALIBRATION CODES PASSED (100% EXACT + MACWILLIAMS + NEGATIVE TESTS)! ===
+
+--- [2] ALL 10 FINAL PRIMITIVE QUBIT WORLD RECORDS (--negative-test) ---
+
+>>> FILE: json/q2_n69_k47_d6.json (role=primary_independent)
+  [PASS] Q2_n69_k47_d6: [[69, 47, 6]]_2 [pure, d_pure=6, min_row_w=42] + NEG-TEST PASS (1.140s)
+{
+  "name": "Q2_n69_k47_d6",
+  "type": "symplectic",
+  "n": 69,
+  "k": 47,
+  "d_q": 6,
+  "d_pure": 6,
+  "d_stab_row_min": 42,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams+mitm_le5",
+  "n_log_min_weight": 20562,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 1.14
+}
+
+>>> FILE: json/q2_n140_k118_d5.json (role=secondary_family_member)
+  [PASS] Q2_n140_k118_d5: [[140, 118, 5]]_2 [pure, d_pure=5, min_row_w=102] + NEG-TEST PASS (1.183s)
+{
+  "name": "Q2_n140_k118_d5",
+  "type": "symplectic",
+  "n": 140,
+  "k": 118,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 102,
+  "degenerate": false,
+  "proof_method": "exact_macwilliams+mitm",
+  "n_log_min_weight": 23100,
+  "witness_x": [
+    0,
+    1,
+    10,
+    37,
+    111
+  ],
+  "witness_z": [
+    37,
+    111
+  ],
+  "elapsed_s": 1.183
+}
+
+>>> FILE: json/q2_n155_k135_d5.json (role=primary_independent)
+  [PASS] Q2_n155_k135_d5: [[155, 135, 5]]_2 [pure, d_pure=5, min_row_w=102] + NEG-TEST PASS (1.270s)
+{
+  "name": "Q2_n155_k135_d5",
+  "type": "symplectic",
+  "n": 155,
+  "k": 135,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 102,
+  "degenerate": false,
+  "proof_method": "exact_macwilliams+mitm",
+  "n_log_min_weight": 165912,
+  "witness_x": [
+    0,
+    1,
+    3,
+    7,
+    15
+  ],
+  "witness_z": [],
+  "elapsed_s": 1.27
+}
+
+>>> FILE: json/q2_n161_k139_d5.json (role=secondary_family_member)
+  [PASS] Q2_n161_k139_d5: [[161, 139, 5]]_2 [pure, d_pure=5, min_row_w=116] + NEG-TEST PASS (2.025s)
+{
+  "name": "Q2_n161_k139_d5",
+  "type": "symplectic",
+  "n": 161,
+  "k": 139,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 116,
+  "degenerate": false,
+  "proof_method": "exact_macwilliams+mitm",
+  "n_log_min_weight": 50715,
+  "witness_x": [
+    0,
+    1,
+    8,
+    54,
+    99
+  ],
+  "witness_z": [
+    8,
+    54,
+    99
+  ],
+  "elapsed_s": 2.025
+}
+
+>>> FILE: json/q2_n164_k144_d5.json (role=primary_independent)
+  [PASS] Q2_n164_k144_d5: [[164, 144, 5]]_2 [pure, d_pure=5, min_row_w=112] + NEG-TEST PASS (1.969s)
+{
+  "name": "Q2_n164_k144_d5",
+  "type": "symplectic",
+  "n": 164,
+  "k": 144,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 112,
+  "degenerate": false,
+  "proof_method": "exact_macwilliams+mitm",
+  "n_log_min_weight": 215496,
+  "witness_x": [
+    0,
+    1,
+    108
+  ],
+  "witness_z": [
+    3,
+    72
+  ],
+  "elapsed_s": 1.969
+}
+
+>>> FILE: json/q2_n175_k153_d5.json (role=secondary_family_member)
+  [PASS] Q2_n175_k153_d5: [[175, 153, 5]]_2 [pure, d_pure=5, min_row_w=134] + NEG-TEST PASS (6.508s)
+{
+  "name": "Q2_n175_k153_d5",
+  "type": "symplectic",
+  "n": 175,
+  "k": 153,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 134,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams",
+  "n_log_min_weight": 79170,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 6.508
+}
+
+>>> FILE: json/q2_n184_k162_d5.json (role=secondary_family_member)
+  [PASS] Q2_n184_k162_d5: [[184, 162, 5]]_2 [pure, d_pure=5, min_row_w=132] + NEG-TEST PASS (7.210s)
+{
+  "name": "Q2_n184_k162_d5",
+  "type": "symplectic",
+  "n": 184,
+  "k": 162,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 132,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams",
+  "n_log_min_weight": 100395,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 7.21
+}
+
+>>> FILE: json/q2_n207_k185_d5.json (role=primary_independent)
+  [PASS] Q2_n207_k185_d5: [[207, 185, 5]]_2 [pure, d_pure=5, min_row_w=150] + NEG-TEST PASS (6.850s)
+{
+  "name": "Q2_n207_k185_d5",
+  "type": "symplectic",
+  "n": 207,
+  "k": 185,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 150,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams",
+  "n_log_min_weight": 175398,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 6.85
+}
+
+>>> FILE: json/q2_n210_k188_d5.json (role=primary_independent)
+  [PASS] Q2_n210_k188_d5: [[210, 188, 5]]_2 [pure, d_pure=5, min_row_w=152] + NEG-TEST PASS (2.691s)
+{
+  "name": "Q2_n210_k188_d5",
+  "type": "symplectic",
+  "n": 210,
+  "k": 188,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 152,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams",
+  "n_log_min_weight": 184695,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 2.691
+}
+
+>>> FILE: json/q2_n252_k228_d5.json (role=primary_independent)
+  [PASS] Q2_n252_k228_d5: [[252, 228, 5]]_2 [pure, d_pure=5, min_row_w=174] + NEG-TEST PASS (18.139s)
+{
+  "name": "Q2_n252_k228_d5",
+  "type": "symplectic",
+  "n": 252,
+  "k": 228,
+  "d_q": 5,
+  "d_pure": 5,
+  "d_stab_row_min": 174,
+  "degenerate": false,
+  "proof_method": "exact_matrix_macwilliams",
+  "n_log_min_weight": 119448,
+  "witness_x": null,
+  "witness_z": null,
+  "elapsed_s": 18.139
+}
+
+=== SUMMARY: CALIBRATION 8/8 PASS + ALL 10/10 PRIMITIVE RECORDS PASS + NEG-TEST PASS ===
