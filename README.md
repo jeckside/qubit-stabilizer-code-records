@@ -1,8 +1,11 @@
 # New World-Record Qubit Stabilizer Codes (`[[n, k, d]]_2`) via Exact MacWilliams-Guided Search
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25095439.svg)](https://doi.org/10.5281/zenodo.25095439)
+
 **Author:** Eugene Volokitin (`volokitineugene@gmail.com`)  
 **Affiliation:** Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia  
 **Date:** December 11, 2026  
+**Zenodo DOI (v1):** [10.5281/zenodo.25095439](https://doi.org/10.5281/zenodo.25095439) (Concept DOI: [10.5281/zenodo.25095438](https://doi.org/10.5281/zenodo.25095438))  
 **License:** CC-BY-4.0 (manuscript & data) / MIT (verification scripts)
 
 ## Summary of Breakthrough Results
